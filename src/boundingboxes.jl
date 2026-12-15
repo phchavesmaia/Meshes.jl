@@ -17,7 +17,7 @@ boundingbox(p::Polytope) = _pboxes(eachvertex(p))
 
 boundingbox(p::Primitive) = boundingbox(boundary(p))
 
-boundingbox(m::Multi) = _bboxes(boundingbox(g) for g in parent(m))
+boundingbox(m::Multi) = first(tree(m).nodes).box
 
 boundingbox(geoms) = _bboxes(boundingbox(g) for g in geoms)
 

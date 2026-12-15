@@ -78,8 +78,8 @@ function _ghunionrings(m::Multi)
   polys = parent(m)
   length(polys) ≤ 1 && return _ghrings(m)
 
-  boxes = boundingbox.(polys)
-  tree = BVHTree(boxes)
+  bvh = tree(m)
+  boxes = bvh.boxes
   seen = falses(length(polys))
   groups = Vector{Int}[]
   for i in eachindex(polys)
@@ -87,7 +87,7 @@ function _ghunionrings(m::Multi)
     group = [i]
     seen[i] = true
     for j in group
-      foreachcandidate(boxes[j], tree) do k
+      foreachcandidate(boxes[j], bvh) do k
         if !seen[k]
           push!(group, k)
           seen[k] = true

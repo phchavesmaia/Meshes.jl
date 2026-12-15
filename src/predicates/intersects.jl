@@ -97,7 +97,10 @@ function intersects(g₁::Geometry, g₂::Geometry)
   gjkintersects(g₁, g₂)
 end
 
-intersects(m::Multi, g::Geometry) = intersects(parent(m), [g])
+function intersects(m::Multi, g::Geometry)
+  geoms = parent(m)
+  anycandidate(i -> intersects(geoms[i], g), boundingbox(g), tree(m))
+end
 
 intersects(g::Geometry, m::Multi) = intersects(m, g)
 

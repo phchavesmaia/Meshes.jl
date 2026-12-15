@@ -315,6 +315,7 @@ end
   g = Multi([t, t])
   r, c = TB.apply(f, g)
   @test r ≈ Multi([f(t), f(t)])
+  @test boundingbox(r) == boundingbox(parent(r))
   @test TB.revert(f, r, c) ≈ g
 
   # ------

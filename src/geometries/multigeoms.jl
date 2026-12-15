@@ -15,8 +15,14 @@ multiple polygons as a single entity (e.g. country with islands).
 Type aliases are [`MultiPoint`](@ref), [`MultiSegment`](@ref),
 [`MultiRope`](@ref), [`MultiRing`](@ref), [`MultiPolygon`](@ref).
 """
-struct Multi{M<:Manifold,C<:CRS,G<:Geometry{M,C}} <: Geometry{M,C}
+struct Multi{M<:Manifold,C<:CRS,G<:Geometry{M,C},T<:BVHTree} <: Geometry{M,C}
   geoms::Vector{G}
+  bvhtree::T
+
+  function Multi(geoms::Vector{G}) where {M,C,G<:Geometry{M,C}}
+    bvh = BVHTree(map(boundingbox, geoms))
+    new{M,C,G,typeof(bvh)}(geoms, bvh)
+  end
 end
 
 # constructor with iterator of geometries
@@ -33,6 +39,7 @@ const MultiPolyhedron{M<:Manifold,C<:CRS} = Multi{M,C,<:Polyhedron{M,C}}
 const MultiPolytope{K,M<:Manifold,C<:CRS} = Multi{M,C,<:Polytope{K,M,C}}
 
 Base.parent(m::Multi) = m.geoms
+tree(m::Multi) = m.bvhtree
 
 # ---------
 # GEOMETRY

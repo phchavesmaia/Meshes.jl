@@ -105,6 +105,29 @@ function foreachcandidate(func, box::Box, tree::BVHTree, nodeind=1)
   nothing
 end
 
+"""
+    anycandidate(func, query, tree, nodeind=1)
+
+Return whether `func(ind)` is true for any original element index in the
+subtree rooted at `nodeind`. Stop at the first match.
+"""
+function anycandidate(func, query::Box, tree::BVHTree, nodeind=1)
+  node = tree.nodes[nodeind]
+  maymatch(box) = intersects(box, query)
+  maymatch(node.box) || return false
+
+  if isleaf(node)
+    for k in abs(node.left):node.right
+      ind = tree.perm[k]
+      maymatch(tree.boxes[ind]) || continue
+      func(ind) && return true
+    end
+    return false
+  end
+
+  anycandidate(func, query, tree, node.right) || anycandidate(func, query, tree, node.left)
+end
+
 # -----------------
 # HELPER FUNCTIONS
 # -----------------

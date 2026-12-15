@@ -72,6 +72,9 @@ end
 # stop recursion at non-geometric types
 applycoord(::CoordinateTransform, x) = x
 
+# rebuild cached bounds for transformed components
+applycoord(t::CoordinateTransform, m::Multi) = Multi(applycoord(t, parent(m)))
+
 # special treatment for TransformedGeometry
 applycoord(t::CoordinateTransform, g::TransformedGeometry) = TransformedGeometry(g, t)
 

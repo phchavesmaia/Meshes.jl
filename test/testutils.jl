@@ -99,6 +99,7 @@ withprecision(T, v::Vec) = numconvert.(T, v)
 withprecision(T, p::Point) = Meshes.withcrs(p, withprecision(T, to(p)))
 withprecision(T, len::Meshes.Len) = numconvert(T, len)
 withprecision(T, lens::NTuple{Dim,Meshes.Len}) where {Dim} = numconvert.(T, lens)
+withprecision(T, m::Multi) = Multi(withprecision(T, parent(m)))
 withprecision(T, geoms::StaticVector{Dim,<:Geometry}) where {Dim} = withprecision.(T, geoms)
 withprecision(T, geoms::AbstractVector{<:Geometry}) = [withprecision(T, g) for g in geoms]
 withprecision(T, geoms::CircularVector{<:Geometry}) = CircularVector([withprecision(T, g) for g in geoms])

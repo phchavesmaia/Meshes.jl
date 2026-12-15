@@ -160,7 +160,10 @@ function Base.in(p::Point, t::Triangle{𝔼{3}})
   λ₂ ≥ 0 && λ₃ ≥ 0 && (λ₂ + λ₃) ≤ 1
 end
 
-Base.in(p::Point, m::Multi) = any(g -> p ∈ g, parent(m))
+function Base.in(p::Point, m::Multi)
+  geoms = parent(m)
+  anycandidate(i -> p ∈ geoms[i], boundingbox(p), tree(m))
+end
 
 function Base.in(p::Point, g::TransformedGeometry)
   t = transform(g)

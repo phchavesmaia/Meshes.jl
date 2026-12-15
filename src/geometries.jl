@@ -87,6 +87,7 @@ end
 
 include("geometries/primitives.jl")
 include("geometries/polytopes.jl")
+include("trees.jl") # search trees are necessary for Multi geometries
 include("geometries/multigeoms.jl")
 include("geometries/transfgeoms.jl")
 

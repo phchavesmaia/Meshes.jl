@@ -13,7 +13,7 @@ struct BBoxSearch{T<:BVHTree} <: NeighborSearchMethod
 end
 
 function BBoxSearch(domain::Domain; leafsize=8)
-  boxes = boundingbox.(domain)
+  boxes = map(boundingbox, domain)
   tree = BVHTree(boxes; leafsize)
   BBoxSearch(tree)
 end
